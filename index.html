@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NorthStar - 12 週目標儀表板</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .header .period {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .week-indicator {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .week-indicator .current-week {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .week-indicator .progress-text {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .overall-score {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .overall-score h2 {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .score-number {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .goal-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .goal-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .goal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .goal-icon {
+            font-size: 32px;
+            margin-right: 12px;
+        }
+
+        .goal-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .goal-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .progress-bar-container {
+            background: #f0f0f0;
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .lead-indicators {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .lead-indicators h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .indicator-section {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .indicator-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .indicator-section h3 {
+            font-size: 16px;
+            color: #667eea;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .indicator-section h3 .icon {
+            margin-right: 8px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .checkbox-item:hover {
+            background: #f8f9fa;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox-item label {
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .checkbox-item.completed label {
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        .completion-badge {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .stats-footer {
+            background: white;
+            border-radius: 16px;
+            padding: 20px 30px;
+            margin-top: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .goals-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .week-indicator {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+
+        /* 圓形進度條 SVG */
+        .circular-progress {
+            transform: rotate(-90deg);
+        }
+
+        .circular-progress circle {
+            fill: none;
+            stroke-width: 10;
+            stroke-linecap: round;
+        }
+
+        .circle-bg {
+            stroke: #f0f0f0;
+        }
+
+        .circle-progress {
+            stroke: url(#gradient);
+            stroke-dasharray: 440;
+            stroke-dashoffset: 440;
+            transition: stroke-dashoffset 1s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎯 NorthStar - 12 週目標儀表板</h1>
+            <p class="period">追蹤週期：2026-02-23 ~ 2026-05-17</p>
+
+            <div class="week-indicator">
+                <div>
+                    <div class="current-week">Week <span id="currentWeek">1</span> / 12</div>
+                    <div class="progress-text">距離終點還有 <span id="weeksRemaining">11</span> 週</div>
+                </div>
+                <div class="progress-text">
+                    已完成 <span id="weekProgress">8</span>%
+                </div>
+            </div>
+        </div>
+
+        <!-- Overall Score -->
+        <div class="overall-score">
+            <h2>本週整體完成率</h2>
+            <div class="score-circle">
+                <svg width="150" height="150" class="circular-progress">
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="circle-bg" cx="75" cy="75" r="70"></circle>
+                    <circle class="circle-progress" cx="75" cy="75" r="70" id="overallCircle"></circle>
+                </svg>
+                <div class="score-number" id="overallScore">0%</div>
+            </div>
+        </div>
+
+        <!-- Goal Cards -->
+        <div class="goals-grid">
+            <!-- 事業/收入 -->
+            <div class="goal-card">
+                <div class="goal-header">
+                    <span class="goal-icon">💼</span>
+                    <span class="goal-title">事業/收入</span>
+                </div>
+                <div class="goal-description">
+                    HowCal iOS App 正式上架並創造第一筆銷售收入
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="businessProgress" style="width: 0%">
+                        <span class="progress-text">0%</span>
+                    </div>
+                </div>
+                <div style="font-size: 12px; color: #999; margin-top: 5px;">
+                    Lag 指標：通過審查 → 首筆付費 → 累計收入
+                </div>
+            </div>
+
+            <!-- 學習/技能 -->
+            <div class="goal-card">
+                <div class="goal-header">
+                    <span class="goal-icon">📚</span>
+                    <span class="goal-title">學習/技能</span>
+                </div>
+                <div class="goal-description">
+                    精進 Claude Code 開發技術與流程
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="learningProgress" style="width: 5%">
+                        <span class="progress-text">5%</span>
+                    </div>
+                </div>
+                <div style="font-size: 12px; color: #999; margin-top: 5px;">
+                    Lag 指標：建立 10 個模板 + 完成 NorthStar 系統
+                </div>
+            </div>
+
+            <!-- 創作/內容 -->
+            <div class="goal-card">
+                <div class="goal-header">
+                    <span class="goal-icon">✨</span>
+                    <span class="goal-title">創作/內容</span>
+                </div>
+                <div class="goal-description">
+                    從零開始建立第一個 SaaS 網站服務
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="creationProgress" style="width: 0%">
+                        <span class="progress-text">0%</span>
+                    </div>
+                </div>
+                <div style="font-size: 12px; color: #999; margin-top: 5px;">
+                    Lag 指標：SaaS MVP 上線 + 獲得首位用戶
+                </div>
+            </div>
+        </div>
+
+        <!-- Lead Indicators -->
+        <div class="lead-indicators">
+            <h2>📋 本週 Lead 指標（可控行動）</h2>
+
+            <!-- 事業 -->
+            <div class="indicator-section">
+                <h3><span class="icon">💼</span> 事業/收入</h3>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="business-1" data-category="business">
+                    <label for="business-1">每週追蹤下載數與評分 1 次（週日統計）</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="business-2" data-category="business">
+                    <label for="business-2">每週執行 1 次行銷推廣（社群/論壇/口碑）</label>
+                </div>
+            </div>
+
+            <!-- 學習 -->
+            <div class="indicator-section">
+                <h3><span class="icon">📚</span> 學習/技能</h3>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="learning-1" data-category="learning">
+                    <label for="learning-1">每週用 Claude Code 解決 1 個實際問題</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="learning-2" data-category="learning">
+                    <label for="learning-2">每週記錄 1 個學習心得到 inbox</label>
+                </div>
+            </div>
+
+            <!-- 創作 -->
+            <div class="indicator-section">
+                <h3><span class="icon">✨</span> 創作/內容</h3>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="creation-1" data-category="creation">
+                    <label for="creation-1">每週完成 1 個功能或頁面</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="creation-2" data-category="creation">
+                    <label for="creation-2">每週花 1 小時做用戶需求研究或競品分析</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Footer -->
+        <div class="stats-footer">
+            <div class="stat-item">
+                <div class="stat-value" id="totalActions">0/6</div>
+                <div class="stat-label">本週完成行動</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="businessScore">0%</div>
+                <div class="stat-label">事業達成率</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="learningScore">0%</div>
+                <div class="stat-label">學習達成率</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="creationScore">0%</div>
+                <div class="stat-label">創作達成率</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 資料配置
+        const config = {
+            currentWeek: 1,
+            totalWeeks: 12,
+            startDate: '2026-02-23',
+            endDate: '2026-05-17',
+            goals: {
+                business: { name: '事業/收入', weight: 0.4, total: 2 },
+                learning: { name: '學習/技能', weight: 0.3, total: 2 },
+                creation: { name: '創作/內容', weight: 0.3, total: 2 }
+            }
+        };
+
+        // 初始化
+        function init() {
+            loadProgress();
+            updateWeekInfo();
+            attachEventListeners();
+            calculateScores();
+        }
+
+        // 更新週次資訊
+        function updateWeekInfo() {
+            document.getElementById('currentWeek').textContent = config.currentWeek;
+            document.getElementById('weeksRemaining').textContent = config.totalWeeks - config.currentWeek;
+            const weekProgress = Math.round((config.currentWeek / config.totalWeeks) * 100);
+            document.getElementById('weekProgress').textContent = weekProgress;
+        }
+
+        // 載入進度（從 localStorage）
+        function loadProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                const saved = localStorage.getItem(checkbox.id);
+                if (saved === 'true') {
+                    checkbox.checked = true;
+                    checkbox.closest('.checkbox-item').classList.add('completed');
+                }
+            });
+        }
+
+        // 儲存進度（到 localStorage）
+        function saveProgress(checkboxId, isChecked) {
+            localStorage.setItem(checkboxId, isChecked);
+        }
+
+        // 綁定事件監聽器
+        function attachEventListeners() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const item = this.closest('.checkbox-item');
+                    if (this.checked) {
+                        item.classList.add('completed');
+                    } else {
+                        item.classList.remove('completed');
+                    }
+                    saveProgress(this.id, this.checked);
+                    calculateScores();
+                });
+            });
+        }
+
+        // 計算分數
+        function calculateScores() {
+            // 計算各類別完成率
+            const businessChecked = document.querySelectorAll('input[data-category="business"]:checked').length;
+            const learningChecked = document.querySelectorAll('input[data-category="learning"]:checked').length;
+            const creationChecked = document.querySelectorAll('input[data-category="creation"]:checked').length;
+
+            const businessScore = Math.round((businessChecked / config.goals.business.total) * 100);
+            const learningScore = Math.round((learningChecked / config.goals.learning.total) * 100);
+            const creationScore = Math.round((creationChecked / config.goals.creation.total) * 100);
+
+            // 計算整體分數
+            const overallScore = Math.round(
+                businessScore * config.goals.business.weight +
+                learningScore * config.goals.learning.weight +
+                creationScore * config.goals.creation.weight
+            );
+
+            // 更新 UI
+            document.getElementById('businessScore').textContent = businessScore + '%';
+            document.getElementById('learningScore').textContent = learningScore + '%';
+            document.getElementById('creationScore').textContent = creationScore + '%';
+            document.getElementById('overallScore').textContent = overallScore + '%';
+
+            // 更新進度條
+            updateProgressBar('businessProgress', businessScore);
+            updateProgressBar('learningProgress', learningScore);
+            updateProgressBar('creationProgress', creationScore);
+
+            // 更新圓形進度條
+            updateCircularProgress(overallScore);
+
+            // 更新總行動數
+            const totalChecked = businessChecked + learningChecked + creationChecked;
+            const totalActions = config.goals.business.total + config.goals.learning.total + config.goals.creation.total;
+            document.getElementById('totalActions').textContent = totalChecked + '/' + totalActions;
+        }
+
+        // 更新進度條
+        function updateProgressBar(elementId, percentage) {
+            const bar = document.getElementById(elementId);
+            bar.style.width = percentage + '%';
+            bar.querySelector('.progress-text').textContent = percentage + '%';
+        }
+
+        // 更新圓形進度條
+        function updateCircularProgress(percentage) {
+            const circle = document.getElementById('overallCircle');
+            const circumference = 2 * Math.PI * 70;
+            const offset = circumference - (percentage / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+        }
+
+        // 重置本週進度（開發用）
+        function resetWeek() {
+            if (confirm('確定要重置本週進度嗎？')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        // 頁面載入時初始化
+        window.addEventListener('DOMContentLoaded', init);
+
+        // 可選：在控制台輸入 resetWeek() 來重置進度
+        console.log('💡 提示：在控制台輸入 resetWeek() 可以重置本週進度');
+    </script>
+</body>
+</html>
