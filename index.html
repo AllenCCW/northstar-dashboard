@@ -13,10 +13,10 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #F5F2ED;
             min-height: 100vh;
             padding: 20px;
-            color: #333;
+            color: #3A3A3C;
         }
 
         .container {
@@ -25,21 +25,22 @@
         }
 
         .header {
-            background: white;
+            background: #FEFDFB;
             border-radius: 16px;
             padding: 30px;
             margin-bottom: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
         }
 
         .header h1 {
             font-size: 32px;
-            color: #667eea;
+            color: #6B7B8C;
             margin-bottom: 10px;
+            font-weight: 600;
         }
 
         .header .period {
-            color: #666;
+            color: #8E8E93;
             font-size: 14px;
         }
 
@@ -47,7 +48,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #8B9DAF;
             color: white;
             padding: 20px 30px;
             border-radius: 12px;
@@ -65,18 +66,19 @@
         }
 
         .overall-score {
-            background: white;
+            background: #FEFDFB;
             border-radius: 16px;
             padding: 30px;
             margin-bottom: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
             text-align: center;
         }
 
         .overall-score h2 {
             font-size: 18px;
-            color: #666;
+            color: #8E8E93;
             margin-bottom: 15px;
+            font-weight: 500;
         }
 
         .score-circle {
@@ -92,8 +94,8 @@
             left: 50%;
             transform: translate(-50%, -50%);
             font-size: 48px;
-            font-weight: bold;
-            color: #667eea;
+            font-weight: 600;
+            color: #6B7B8C;
         }
 
         .goals-grid {
@@ -104,15 +106,16 @@
         }
 
         .goal-card {
-            background: white;
+            background: #FEFDFB;
             border-radius: 16px;
             padding: 25px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .goal-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
         }
 
         .goal-header {
@@ -128,19 +131,19 @@
 
         .goal-title {
             font-size: 18px;
-            font-weight: bold;
-            color: #333;
+            font-weight: 600;
+            color: #3A3A3C;
         }
 
         .goal-description {
             font-size: 14px;
-            color: #666;
+            color: #8E8E93;
             margin-bottom: 20px;
             line-height: 1.5;
         }
 
         .progress-bar-container {
-            background: #f0f0f0;
+            background: #E8E5E1;
             border-radius: 10px;
             height: 20px;
             overflow: hidden;
@@ -150,7 +153,7 @@
 
         .progress-bar {
             height: 100%;
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(90deg, #C9ADA7 0%, #A8B5C4 100%);
             border-radius: 10px;
             transition: width 0.5s ease;
             display: flex;
@@ -161,27 +164,28 @@
 
         .progress-text {
             font-size: 12px;
-            font-weight: bold;
+            font-weight: 600;
             color: white;
         }
 
         .lead-indicators {
-            background: white;
+            background: #FEFDFB;
             border-radius: 16px;
             padding: 30px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
         }
 
         .lead-indicators h2 {
             font-size: 20px;
             margin-bottom: 20px;
-            color: #333;
+            color: #3A3A3C;
+            font-weight: 600;
         }
 
         .indicator-section {
             margin-bottom: 25px;
             padding-bottom: 25px;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid #E8E5E1;
         }
 
         .indicator-section:last-child {
@@ -192,10 +196,11 @@
 
         .indicator-section h3 {
             font-size: 16px;
-            color: #667eea;
+            color: #6B7B8C;
             margin-bottom: 12px;
             display: flex;
             align-items: center;
+            font-weight: 600;
         }
 
         .indicator-section h3 .icon {
@@ -212,7 +217,7 @@
         }
 
         .checkbox-item:hover {
-            background: #f8f9fa;
+            background: #F5F2ED;
         }
 
         .checkbox-item input[type="checkbox"] {
@@ -220,36 +225,36 @@
             height: 20px;
             margin-right: 12px;
             cursor: pointer;
-            accent-color: #667eea;
+            accent-color: #A8B5C4;
         }
 
         .checkbox-item label {
             font-size: 14px;
-            color: #333;
+            color: #3A3A3C;
             cursor: pointer;
             flex: 1;
         }
 
         .checkbox-item.completed label {
             text-decoration: line-through;
-            color: #999;
+            color: #C7C7CC;
         }
 
         .completion-badge {
-            background: #e8f5e9;
-            color: #2e7d32;
+            background: #D4E4D7;
+            color: #5A7C5E;
             padding: 4px 12px;
             border-radius: 12px;
             font-size: 12px;
-            font-weight: bold;
+            font-weight: 600;
         }
 
         .stats-footer {
-            background: white;
+            background: #FEFDFB;
             border-radius: 16px;
             padding: 20px 30px;
             margin-top: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
             display: flex;
             justify-content: space-around;
             flex-wrap: wrap;
@@ -262,13 +267,13 @@
 
         .stat-value {
             font-size: 28px;
-            font-weight: bold;
-            color: #667eea;
+            font-weight: 600;
+            color: #6B7B8C;
         }
 
         .stat-label {
             font-size: 12px;
-            color: #666;
+            color: #8E8E93;
             margin-top: 5px;
         }
 
@@ -300,7 +305,7 @@
         }
 
         .circle-bg {
-            stroke: #f0f0f0;
+            stroke: #E8E5E1;
         }
 
         .circle-progress {
@@ -336,8 +341,8 @@
                 <svg width="150" height="150" class="circular-progress">
                     <defs>
                         <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
-                            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                            <stop offset="0%" style="stop-color:#C9ADA7;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#A8B5C4;stop-opacity:1" />
                         </linearGradient>
                     </defs>
                     <circle class="circle-bg" cx="75" cy="75" r="70"></circle>
@@ -363,7 +368,7 @@
                         <span class="progress-text">0%</span>
                     </div>
                 </div>
-                <div style="font-size: 12px; color: #999; margin-top: 5px;">
+                <div style="font-size: 12px; color: #8E8E93; margin-top: 5px;">
                     Lag 指標：通過審查 → 首筆付費 → 累計收入
                 </div>
             </div>
@@ -382,7 +387,7 @@
                         <span class="progress-text">5%</span>
                     </div>
                 </div>
-                <div style="font-size: 12px; color: #999; margin-top: 5px;">
+                <div style="font-size: 12px; color: #8E8E93; margin-top: 5px;">
                     Lag 指標：建立 10 個模板 + 完成 NorthStar 系統
                 </div>
             </div>
@@ -401,8 +406,46 @@
                         <span class="progress-text">0%</span>
                     </div>
                 </div>
-                <div style="font-size: 12px; color: #999; margin-top: 5px;">
+                <div style="font-size: 12px; color: #8E8E93; margin-top: 5px;">
                     Lag 指標：SaaS MVP 上線 + 獲得首位用戶
+                </div>
+            </div>
+
+            <!-- 健康/生活 -->
+            <div class="goal-card">
+                <div class="goal-header">
+                    <span class="goal-icon">🏃</span>
+                    <span class="goal-title">健康/生活</span>
+                </div>
+                <div class="goal-description">
+                    建立穩定的健康習慣（睡眠6.5小時、職業駕照進度）
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="healthProgress" style="width: 0%">
+                        <span class="progress-text">0%</span>
+                    </div>
+                </div>
+                <div style="font-size: 12px; color: #8E8E93; margin-top: 5px;">
+                    Lag 指標：每週睡眠達標5天 + 駕照考試進度
+                </div>
+            </div>
+
+            <!-- 財務 -->
+            <div class="goal-card">
+                <div class="goal-header">
+                    <span class="goal-icon">💰</span>
+                    <span class="goal-title">財務</span>
+                </div>
+                <div class="goal-description">
+                    建立投資交易系統與資產管理習慣
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="financeProgress" style="width: 0%">
+                        <span class="progress-text">0%</span>
+                    </div>
+                </div>
+                <div style="font-size: 12px; color: #8E8E93; margin-top: 5px;">
+                    Lag 指標：交易日誌建立 + 資產掌握度
                 </div>
             </div>
         </div>
@@ -449,12 +492,38 @@
                     <label for="creation-2">每週花 1 小時做用戶需求研究或競品分析</label>
                 </div>
             </div>
+
+            <!-- 健康 -->
+            <div class="indicator-section">
+                <h3><span class="icon">🏃</span> 健康/生活</h3>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="health-1" data-category="health">
+                    <label for="health-1">每天記錄睡眠時間（本週目標 7 次）</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="health-2" data-category="health">
+                    <label for="health-2">每週駕照讀書或練習 1 次</label>
+                </div>
+            </div>
+
+            <!-- 財務 -->
+            <div class="indicator-section">
+                <h3><span class="icon">💰</span> 財務</h3>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="finance-1" data-category="finance">
+                    <label for="finance-1">每週記錄一次資產狀況</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="finance-2" data-category="finance">
+                    <label for="finance-2">每週執行交易日誌更新 1 次</label>
+                </div>
+            </div>
         </div>
 
         <!-- Stats Footer -->
         <div class="stats-footer">
             <div class="stat-item">
-                <div class="stat-value" id="totalActions">0/6</div>
+                <div class="stat-value" id="totalActions">0/10</div>
                 <div class="stat-label">本週完成行動</div>
             </div>
             <div class="stat-item">
@@ -469,6 +538,14 @@
                 <div class="stat-value" id="creationScore">0%</div>
                 <div class="stat-label">創作達成率</div>
             </div>
+            <div class="stat-item">
+                <div class="stat-value" id="healthScore">0%</div>
+                <div class="stat-label">健康達成率</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="financeScore">0%</div>
+                <div class="stat-label">財務達成率</div>
+            </div>
         </div>
     </div>
 
@@ -480,9 +557,11 @@
             startDate: '2026-02-23',
             endDate: '2026-05-17',
             goals: {
-                business: { name: '事業/收入', weight: 0.4, total: 2 },
-                learning: { name: '學習/技能', weight: 0.3, total: 2 },
-                creation: { name: '創作/內容', weight: 0.3, total: 2 }
+                business: { name: '事業/收入', weight: 0.25, total: 2 },
+                learning: { name: '學習/技能', weight: 0.25, total: 2 },
+                creation: { name: '創作/內容', weight: 0.20, total: 2 },
+                health: { name: '健康/生活', weight: 0.15, total: 2 },
+                finance: { name: '財務', weight: 0.15, total: 2 }
             }
         };
 
@@ -542,35 +621,45 @@
             const businessChecked = document.querySelectorAll('input[data-category="business"]:checked').length;
             const learningChecked = document.querySelectorAll('input[data-category="learning"]:checked').length;
             const creationChecked = document.querySelectorAll('input[data-category="creation"]:checked').length;
+            const healthChecked = document.querySelectorAll('input[data-category="health"]:checked').length;
+            const financeChecked = document.querySelectorAll('input[data-category="finance"]:checked').length;
 
             const businessScore = Math.round((businessChecked / config.goals.business.total) * 100);
             const learningScore = Math.round((learningChecked / config.goals.learning.total) * 100);
             const creationScore = Math.round((creationChecked / config.goals.creation.total) * 100);
+            const healthScore = Math.round((healthChecked / config.goals.health.total) * 100);
+            const financeScore = Math.round((financeChecked / config.goals.finance.total) * 100);
 
             // 計算整體分數
             const overallScore = Math.round(
                 businessScore * config.goals.business.weight +
                 learningScore * config.goals.learning.weight +
-                creationScore * config.goals.creation.weight
+                creationScore * config.goals.creation.weight +
+                healthScore * config.goals.health.weight +
+                financeScore * config.goals.finance.weight
             );
 
             // 更新 UI
             document.getElementById('businessScore').textContent = businessScore + '%';
             document.getElementById('learningScore').textContent = learningScore + '%';
             document.getElementById('creationScore').textContent = creationScore + '%';
+            document.getElementById('healthScore').textContent = healthScore + '%';
+            document.getElementById('financeScore').textContent = financeScore + '%';
             document.getElementById('overallScore').textContent = overallScore + '%';
 
             // 更新進度條
             updateProgressBar('businessProgress', businessScore);
             updateProgressBar('learningProgress', learningScore);
             updateProgressBar('creationProgress', creationScore);
+            updateProgressBar('healthProgress', healthScore);
+            updateProgressBar('financeProgress', financeScore);
 
             // 更新圓形進度條
             updateCircularProgress(overallScore);
 
             // 更新總行動數
-            const totalChecked = businessChecked + learningChecked + creationChecked;
-            const totalActions = config.goals.business.total + config.goals.learning.total + config.goals.creation.total;
+            const totalChecked = businessChecked + learningChecked + creationChecked + healthChecked + financeChecked;
+            const totalActions = config.goals.business.total + config.goals.learning.total + config.goals.creation.total + config.goals.health.total + config.goals.finance.total;
             document.getElementById('totalActions').textContent = totalChecked + '/' + totalActions;
         }
 
